@@ -1,0 +1,416 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/bookstore.owl"
+         xmlns="http://example.org/bookstore.owl#">
+
+<owl:Ontology rdf:about="http://example.org/bookstore.owl"/>
+
+<owl:ObjectProperty rdf:about="#purchases">
+  <rdfs:domain rdf:resource="#Customer"/>
+  <rdfs:range rdf:resource="#Book"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#worksAt">
+  <rdfs:domain rdf:resource="#Employee"/>
+  <rdfs:range rdf:resource="#Inventory"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#managesInventory">
+  <rdfs:domain rdf:resource="#Employee"/>
+  <rdfs:range rdf:resource="#Inventory"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#containsBook">
+  <rdfs:domain rdf:resource="#Inventory"/>
+  <rdfs:range rdf:resource="#Book"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#placedBy">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Order"/>
+  <rdfs:range rdf:resource="#Customer"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#ordersBook">
+  <rdfs:domain rdf:resource="#Order"/>
+  <rdfs:range rdf:resource="#Book"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#publishedBy">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="#Publisher"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#triggersRestock">
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="#NeedsRestock"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#generatesAlert">
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="#LowStockAlert"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#involvesBook">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#PurchaseTransaction"/>
+  <rdfs:range rdf:resource="#Book"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#involvesCustomer">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#PurchaseTransaction"/>
+  <rdfs:range rdf:resource="#Customer"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#hasAuthor">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasGenre">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasPrice">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#availableQuantity">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasISBN">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasTitle">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#publicationYear">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#customerName">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Customer"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#customerEmail">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Customer"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#customerID">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Customer"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#employeeName">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Employee"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#employeeID">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Employee"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#employeeRole">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Employee"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#orderDate">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Order"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#orderTotal">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Order"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#orderStatus">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Order"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasName">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Publisher"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#restockThreshold">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#lastUpdated">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#alertGenerated">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#transactionAmount">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#PurchaseTransaction"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#transactionDate">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#PurchaseTransaction"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Book">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Customer">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Employee">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Inventory">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Order">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Publisher">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#NeedsRestock">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LowStockAlert">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PurchaseTransaction">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#biso_publications">
+  <rdf:type rdf:resource="#Publisher"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Biso Publications</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#gunasena_books">
+  <rdf:type rdf:resource="#Publisher"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Gunasena Books</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#muses_books">
+  <rdf:type rdf:resource="#Publisher"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Muses Books</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#book_1925">
+  <rdf:type rdf:resource="#Book"/>
+  <publishedBy rdf:resource="#muses_books"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1925</hasTitle>
+  <hasAuthor rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Imesh Madushanka Yapa</hasAuthor>
+  <hasGenre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Novel</hasGenre>
+  <hasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1850.0</hasPrice>
+  <availableQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</availableQuantity>
+  <restockThreshold rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</restockThreshold>
+  <alertGenerated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</alertGenerated>
+  <hasISBN rdf:datatype="http://www.w3.org/2001/XMLSchema#string">978-955-372-7664</hasISBN>
+  <publicationYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">220</publicationYear>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#book_toxic">
+  <rdf:type rdf:resource="#Book"/>
+  <publishedBy rdf:resource="#biso_publications"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Toxic</hasTitle>
+  <hasAuthor rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mohan Raj Madawala</hasAuthor>
+  <hasGenre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Romance</hasGenre>
+  <hasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1650.0</hasPrice>
+  <availableQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</availableQuantity>
+  <restockThreshold rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</restockThreshold>
+  <alertGenerated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</alertGenerated>
+  <hasISBN rdf:datatype="http://www.w3.org/2001/XMLSchema#string">978-624-603-9103</hasISBN>
+  <publicationYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2025</publicationYear>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#book_12:12:12">
+  <rdf:type rdf:resource="#Book"/>
+  <publishedBy rdf:resource="#muses_books"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">12:12:12</hasTitle>
+  <hasAuthor rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Majula Senarathna</hasAuthor>
+  <hasGenre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Detective</hasGenre>
+  <hasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1600.0</hasPrice>
+  <availableQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</availableQuantity>
+  <restockThreshold rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</restockThreshold>
+  <alertGenerated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</alertGenerated>
+  <hasISBN rdf:datatype="http://www.w3.org/2001/XMLSchema#string">978-1-23456-789-0</hasISBN>
+  <publicationYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</publicationYear>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#book_madol_duwa">
+  <rdf:type rdf:resource="#Book"/>
+  <publishedBy rdf:resource="#gunasena_books"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Madol Duwa</hasTitle>
+  <hasAuthor rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Martin Wickramasinghe</hasAuthor>
+  <hasGenre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fiction</hasGenre>
+  <hasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1200.0</hasPrice>
+  <availableQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</availableQuantity>
+  <restockThreshold rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</restockThreshold>
+  <alertGenerated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</alertGenerated>
+  <hasISBN rdf:datatype="http://www.w3.org/2001/XMLSchema#string">978-955-3005-12-3</hasISBN>
+  <publicationYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1947</publicationYear>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#book_gamperaliya">
+  <rdf:type rdf:resource="#Book"/>
+  <publishedBy rdf:resource="#gunasena_books"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Gamperaliya</hasTitle>
+  <hasAuthor rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Martin Wickramasinghe</hasAuthor>
+  <hasGenre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fiction</hasGenre>
+  <hasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1400.0</hasPrice>
+  <availableQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">18</availableQuantity>
+  <restockThreshold rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</restockThreshold>
+  <alertGenerated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</alertGenerated>
+  <hasISBN rdf:datatype="http://www.w3.org/2001/XMLSchema#string">978-955-3005-13-0</hasISBN>
+  <publicationYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1944</publicationYear>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#book_viragaya">
+  <rdf:type rdf:resource="#Book"/>
+  <publishedBy rdf:resource="#gunasena_books"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Viragaya</hasTitle>
+  <hasAuthor rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Martin Wickramasinghe</hasAuthor>
+  <hasGenre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Romance</hasGenre>
+  <hasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1550.0</hasPrice>
+  <availableQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</availableQuantity>
+  <restockThreshold rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</restockThreshold>
+  <alertGenerated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</alertGenerated>
+  <hasISBN rdf:datatype="http://www.w3.org/2001/XMLSchema#string">978-955-3005-14-7</hasISBN>
+  <publicationYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1956</publicationYear>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#book_kaliyugaya">
+  <rdf:type rdf:resource="#Book"/>
+  <publishedBy rdf:resource="#gunasena_books"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kaliyugaya</hasTitle>
+  <hasAuthor rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Martin Wickramasinghe</hasAuthor>
+  <hasGenre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Novel</hasGenre>
+  <hasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1750.0</hasPrice>
+  <availableQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</availableQuantity>
+  <restockThreshold rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</restockThreshold>
+  <alertGenerated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</alertGenerated>
+  <hasISBN rdf:datatype="http://www.w3.org/2001/XMLSchema#string">978-955-3005-15-4</hasISBN>
+  <publicationYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1957</publicationYear>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#book_yuganthaya">
+  <rdf:type rdf:resource="#Book"/>
+  <publishedBy rdf:resource="#gunasena_books"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Yuganthaya</hasTitle>
+  <hasAuthor rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Martin Wickramasinghe</hasAuthor>
+  <hasGenre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Novel</hasGenre>
+  <hasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1800.0</hasPrice>
+  <availableQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</availableQuantity>
+  <restockThreshold rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</restockThreshold>
+  <alertGenerated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</alertGenerated>
+  <hasISBN rdf:datatype="http://www.w3.org/2001/XMLSchema#string">978-955-3005-16-1</hasISBN>
+  <publicationYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1949</publicationYear>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#customer_gagani">
+  <rdf:type rdf:resource="#Customer"/>
+  <purchases rdf:resource="#book_1925"/>
+  <purchases rdf:resource="#book_toxic"/>
+  <customerName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Gagani Waduwadeniya</customerName>
+  <customerEmail rdf:datatype="http://www.w3.org/2001/XMLSchema#string">gaganiwaduwadeniya@gmail.com</customerEmail>
+  <customerID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CUST001</customerID>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#customer_bimala">
+  <rdf:type rdf:resource="#Customer"/>
+  <customerName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bimala Wijekoon</customerName>
+  <customerEmail rdf:datatype="http://www.w3.org/2001/XMLSchema#string">bimalawijekoon@gmail.com</customerEmail>
+  <customerID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CUST002</customerID>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#employee_kamal">
+  <rdf:type rdf:resource="#Employee"/>
+  <worksAt rdf:resource="#main_inventory"/>
+  <managesInventory rdf:resource="#main_inventory"/>
+  <employeeName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kamal Perera</employeeName>
+  <employeeID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EMP001</employeeID>
+  <employeeRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Store Manager</employeeRole>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#employee_nimal">
+  <rdf:type rdf:resource="#Employee"/>
+  <worksAt rdf:resource="#main_inventory"/>
+  <employeeName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nimal Silva</employeeName>
+  <employeeID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EMP002</employeeID>
+  <employeeRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Inventory Clerk</employeeRole>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#main_inventory">
+  <rdf:type rdf:resource="#Inventory"/>
+  <containsBook rdf:resource="#book_1925"/>
+  <containsBook rdf:resource="#book_toxic"/>
+  <containsBook rdf:resource="#book_12:12:12"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_001">
+  <rdf:type rdf:resource="#Order"/>
+  <placedBy rdf:resource="#customer_gagani"/>
+  <ordersBook rdf:resource="#book_1925"/>
+  <ordersBook rdf:resource="#book_toxic"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-09-20</orderDate>
+  <orderTotal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">34.98</orderTotal>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Completed</orderStatus>
+</owl:NamedIndividual>
+
+
+</rdf:RDF>

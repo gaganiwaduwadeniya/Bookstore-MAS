@@ -1,0 +1,21 @@
+# Python dependencies for the Bookstore Management System
+# Ontology and Knowledge Representation
+owlready2>=0.44
+
+# Multi-agent System Framework
+mesa>=2.1.1
+
+# Data Analysis and Visualization
+pandas>=2.0.0
+matplotlib>=3.7.0
+numpy>=1.24.0
+
+# Network Analysis (for agent relationships)
+networkx>=3.0
+
+# Testing Framework
+pytest>=7.0.0
+pytest-cov>=4.0.0
+
+# Additional utilities
+tqdm>=4.65.0
